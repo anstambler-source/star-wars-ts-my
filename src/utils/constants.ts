@@ -74,3 +74,4 @@ export const characters = {
 };
 
 export type characterType = keyof typeof characters;
+console.log(characters)
