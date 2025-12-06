@@ -1,12 +1,14 @@
-import {useContext} from "react";
-import {SWContext} from "../utils/context.ts";
-import Button from "./ui/Button.tsx";
 
-const NavItem = ({itemTitle}: {itemTitle: string}) => {
-    const {changePage} = useContext(SWContext);
+import Button from "./ui/Button.tsx";
+import {NavLink} from "react-router";
+
+const NavItem = ({itemTitle}: { itemTitle: string }) => {
+
     return (
-        <Button callback={() => changePage(itemTitle)}>{itemTitle}</Button>
-    )
+        <NavLink to={itemTitle.toLowerCase()}>
+            <Button>{itemTitle}</Button>
+        </NavLink>
+    ) // NavLink eto komponent v kotorom pod kapotom giperssilka 'a href=...', v dannom slu4ae pri najatii na knopku mi peredaem v adresnuu stroku to 4to mi pi6em v 'to=...'
 }
 
 export default NavItem;
