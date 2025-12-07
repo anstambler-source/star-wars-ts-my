@@ -1,4 +1,4 @@
 export interface SWContextValue {
-    page: string;
-    changePage: (page: string) => void;
+    heroId: string;
+    setHeroId: (heroId: string) => void;
 }
