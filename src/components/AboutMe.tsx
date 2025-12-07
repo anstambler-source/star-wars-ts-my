@@ -1,10 +1,13 @@
 import {characters, type characterType, period_month} from "../utils/constants.ts";
-import {useEffect, useState} from "react";
-import {useParams} from "react-router";
+import {useContext, useEffect, useState} from "react";
 import ErrorPage from "./ErrorPage.tsx";
+import {SWContext} from "../utils/context.ts";
+import {useParams} from "react-router";
 
 const AboutMe = () => {
     const {heroId = 'luke'} = useParams<{ heroId: characterType }>(); // {heroId = 'luke'} - po defoltu 'luke'
+    const {setHeroId} = useContext(SWContext);
+
     const [hero, setHero] = useState(() => {
         const hero = JSON.parse(localStorage.getItem(heroId)!);
         if (hero && ((Date.now() - hero.timestamp) < period_month)) {
@@ -13,6 +16,7 @@ const AboutMe = () => {
     });
 
     useEffect(() => {
+        setHeroId(heroId);
         if (!hero && heroId in characters) {
             fetch(`${characters[heroId].url}`)
                 .then(response => response.json())
