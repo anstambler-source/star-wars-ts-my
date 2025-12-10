@@ -1,3 +1,6 @@
+import {NavLink} from "react-router";
+import {characters, navItems} from "../utils/constants.ts";
+
 interface Props {
     friend: string;
     pos: number;
@@ -12,7 +15,9 @@ const Friend = ({friend, pos}: Props) => {
         styles += 'rounded-br-3xl';
     }
     return (
-        <img className={styles} src={friend} alt="Friend"/>
+        <NavLink to={`/${navItems[0].toLowerCase()}/${friend}`}>
+            <img className={styles} src={characters[friend].img} alt="Friend"/>
+        </NavLink>
     )
 }
 

@@ -1,12 +1,11 @@
-import {characters, type characterType, period_month} from "../utils/constants.ts";
-import {useContext, useEffect, useState} from "react";
+import {characters, period_month} from "../utils/constants.ts";
+import {useEffect, useState} from "react";
 import ErrorPage from "./ErrorPage.tsx";
-import {SWContext} from "../utils/context.ts";
-import {useParams} from "react-router";
+import {useValidHero} from "./hooks/validHero.ts";
+
 
 const AboutMe = () => {
-    const {heroId = 'luke'} = useParams<{ heroId: characterType }>(); // {heroId = 'luke'} - po defoltu 'luke'
-    const {setHeroId} = useContext(SWContext);
+    const {heroId, isValidHero} = useValidHero()
 
     const [hero, setHero] = useState(() => {
         const hero = JSON.parse(localStorage.getItem(heroId)!);
@@ -16,8 +15,7 @@ const AboutMe = () => {
     });
 
     useEffect(() => {
-        setHeroId(heroId);
-        if (!hero && heroId in characters) {
+        if (!hero && isValidHero) {
             fetch(`${characters[heroId].url}`)
                 .then(response => response.json())
                 .then(data => {
@@ -38,23 +36,15 @@ const AboutMe = () => {
                     }));
                 })
         }
-    }, [])
+    }, [heroId]);
 
-    if (hero) {
-        return (
-            <div className={'flex justify-around'}>
+        return hero ? (
                 <div className={'text-[2em] text-justify tracking-widest leading-14 ml-8'}>
                     {Object.keys(hero).map(key => <p key={key}>
                         <span className={'text-3xl capitalize'}>{key.replace('_', ' ')}</span>: {hero[key]}
-                    </p>)}</div>
-                <div>
-                    <img className={'mt-2 rounded-[5%]'} src={characters[heroId].img} alt={characters[heroId].name}/>
+                    </p>)}
                 </div>
-            </div>
-        )
-    } else {
-        return <ErrorPage/>
-    }
+        ) : <ErrorPage />;
 }
 
 export default AboutMe;
