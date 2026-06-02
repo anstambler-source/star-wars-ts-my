@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {type FormEvent, useEffect, useState} from "react";
 import {base_url, period_month} from "../utils/constants.ts";
 import ErrorPage from "./ErrorPage.tsx";
 import {useValidHero} from "./hooks/validHero.ts";
@@ -32,10 +32,29 @@ const Contact = () => {
         }
     }, [heroId])
 
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const body = {
+            firstName: e.currentTarget.firstname.value,
+            lastName: e.currentTarget.lastname.value,
+            planet: e.currentTarget.planet.value,
+            message: e.currentTarget.subject.value,
+            hero: heroId
+        }
+        fetch('https://d4lrksmbbe.execute-api.us-east-1.amazonaws.com/sw/contact-form', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        })
+        .then(res => res.json())
+        .then(data => console.log(data))
+        .catch(err => console.error('Error', err));
+    }
+
     return isValidHero ? (
-        <form className={`w-4/5 my-0 mx-auto rounded-[5px] bg-[#f2f2f2] p-5`} onSubmit={(e) => {
-            e.preventDefault();
-        }}>
+        <form className={`w-4/5 my-0 mx-auto rounded-[5px] bg-[#f2f2f2] p-5`} onSubmit={handleSubmit}>
             <label className={`w-full text-red`}>First Name
                 <input className={`text-black border w-full p-3 border-[#ccc] rounded-[4px] mt-1.5 mb-4 resize-y`}
                        type="text"
